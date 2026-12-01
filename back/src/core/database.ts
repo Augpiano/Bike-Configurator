@@ -1,7 +1,6 @@
 import { config } from "./config.js"
-import postgres from 'postgres'
+import { Pool } from 'pg';
 
-const sql = postgres(config.database);
+export const pool = new Pool(config.database);
 
-
-export default sql;
+export default pool;

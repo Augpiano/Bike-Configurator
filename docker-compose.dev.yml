@@ -3,7 +3,18 @@ services:
   database:
     ports:
       - "5432:5432"
+    networks:
+      - database-net-dev
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    networks:
+      - database-net-dev
+    environment:
+      ADMINER_DEFAULT_SERVER: database
 
 networks:
-  database-net:
+  database-net-dev:
     internal: false

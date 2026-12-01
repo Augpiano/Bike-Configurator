@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "main": "server.ts",
   "scripts": {
-    "dev-db": "cd .. && docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d database && cd back",
+    "dev-db": "cd .. && docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d database adminer && cd back",
     "dev": "npm run dev-db && tsx watch --env-file=../.env src/server.ts",
     "build": "tsc",
     "start": "node --env-file=../.env dist/server.js",
@@ -12,12 +12,19 @@
   "type": "module",
   "devDependencies": {
     "@types/express": "^5.0.6",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "helmet": "^8.3.0",
+    "node-pg-migrate": "^9.0.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pg": "^8.23.1",
     "postgres": "^4.1.1"
   }
 }
