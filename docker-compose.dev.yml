@@ -1,0 +1,9 @@
+services:
+  # database:
+  database:
+    ports:
+      - "5432:5432"
+
+networks:
+  database-net:
+    internal: false
