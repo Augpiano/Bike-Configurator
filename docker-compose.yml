@@ -12,14 +12,32 @@ services:
     build:
       context: .
       dockerfile: back/Dockerfile
+    environment:
+      DB_PORT: 5432;
+      DB_HOST: database
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
     networks:
       - app-net
       - database-net
+    depends_on:
+      - database
     healthcheck:
       disable: false
     restart: unless-stopped
 
   # database:
+  database:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    networks:
+      - database-net
+    volumes:
+      - db_data:/var/lib/postgresql
 
   # reverse-roxy:
   proxy:
@@ -42,3 +60,6 @@ networks:
     driver: bridge
   database-net:
     internal: true
+
+volumes:
+  db_data:

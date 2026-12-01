@@ -8,5 +8,8 @@
   "workspaces": [
     "front",
     "back"
-  ]
+  ],
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
 }
