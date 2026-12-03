@@ -1,8 +1,17 @@
 import { Request, Response, NextFunction } from "express"
-import ErrorCode from "../core/errors.js";
+import { AppError, ErrorCode } from "../core/errors.js";
 
-const errorHandler = (err: Error, req: Request,res: Response, next: NextFunction) => {
-  console.error(err.message);
+const errorHandler = (err: Error, _req: Request, res: Response, _next: NextFunction) => {
+  if (err instanceof AppError) {
+    res.status(err.status).json({
+      error: {
+        code: err.code,
+        message: err.message
+      }
+    })
+    return;
+  }
+  console.error(err);
   res.status(500).json({
     error: {
         code: ErrorCode.INTERNAL_ERROR,

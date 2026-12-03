@@ -1,15 +1,29 @@
+import { SignOptions } from "jsonwebtoken";
+
+const requiredEnv = (name: string): string => {
+    const value = process.env[name];
+    if (!value) {
+        throw new Error("Missing required environment variable: ${name}");
+    }
+    return value;
+}
+
 export const config = {
     port: 3000,
     database: {
         host: process.env.DB_HOST || 'localhost',
         port: Number(process.env.DB_PORT) || 5432,
-        database: process.env.DB_NAME,
-        user: process.env.DB_USERNAME,
-        password: process.env.DB_PASSWORD,
+        database: requiredEnv("DB_NAME"),
+        user: requiredEnv("DB_USERNAME"),
+        password: requiredEnv("DB_PASSWORD"),
         onnotice: () => {}
     },
     admin: {
-        username: process.env.APP_ADMIN_USERNAME,
-        password: process.env.APP_ADMIN_PASSWORD
+        username: requiredEnv("APP_ADMIN_USERNAME"),
+        password: requiredEnv("APP_ADMIN_PASSWORD")
+    },
+    jwt: {
+        secret: requiredEnv("JWT_SECRET"),
+        expiresIn: "1d" as SignOptions["expiresIn"]
     }
 };
