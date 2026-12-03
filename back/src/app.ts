@@ -13,6 +13,7 @@ const app = express();
 // Middlewares
 
 app.use(helmet());
+app.use(express.json());
 app.use(logger);
 
 // Routes

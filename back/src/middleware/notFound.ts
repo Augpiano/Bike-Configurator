@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express"
-import ErrorCode from "../core/errors.js";
+import { ErrorCode } from "../core/errors.js";
 
-const notFound = (req: Request, res: Response, next: NextFunction) => {
+const notFound = (_req: Request, res: Response, next: NextFunction) => {
     res.status(404).json({
     error: {
         code: ErrorCode.NOT_FOUND,

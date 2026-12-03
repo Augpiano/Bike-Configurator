@@ -8,3 +8,7 @@ export type User = {
     hashedPassword: string;
     role: Role;
 }
+
+export type UserJWT = User & {
+    token: string;
+}
